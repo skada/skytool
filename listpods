@@ -1,0 +1,3 @@
+#!/bin/sh
+
+kubectl get pods -L cilium -L app

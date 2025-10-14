@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: skytool
+  labels:
+    name: skytool
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: skytool
+  namespace: skytool
+  labels:
+    app: skytool
+spec:
+  containers:
+    - image: skytool:latest
+      imagePullPolicy: IfNotPresent
+      name: skytool
+  restartPolicy: Always

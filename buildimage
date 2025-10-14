@@ -1,0 +1,7 @@
+#!/bin/sh
+
+cp -r ~/.kube .kube
+cp -r ~/.minikube .minikube
+
+docker build --build-arg KUBE_CONFIG_PATH=$HOME/.kube --build-arg MINIKUBE_CONFIG_PATH=$HOME/.minikube -t skytool . && minikube image load skytool:latest
+echo "Image built and loaded into minikube"
